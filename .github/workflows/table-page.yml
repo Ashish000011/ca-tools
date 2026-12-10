@@ -79,6 +79,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write         # the status "array size" of the commit it pushes (tools/array_lock.py)
   actions: write          # the results of certificate-check.yml (artifacts), and to start it for automatic exact checks
 
 env:
@@ -601,7 +602,17 @@ jobs:
           # run regenerated are not those of the newest table, so nothing is pushed and a new run starts from the newest
           # main; the checks are kept, so it takes minutes. (Until 2026-12-09 this rebased, which could push generated
           # files that did not match the table.)
+          # main takes only commits with the status "array size" (its ruleset), from this workflow too: the commit goes
+          # to the branch table-bot first, gets the status there (tools/array_lock.py), and then goes to main.
+          git push -qf origin HEAD:refs/heads/table-bot \
+            || { echo "::error::could not push the branch table-bot"; exit 1; }
+          python3 tools/array_lock.py --repo "$GITHUB_REPOSITORY" --sha "$(git rev-parse HEAD)" --require-success \
+            || { echo "::error::this run's own commit has no status array size (above: why); nothing pushed"; exit 1; }
           if ! git push -q origin HEAD:main; then
+            if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD~1)" ]; then
+              echo "::error::main refused this run's commit though main has not moved (its ruleset?); nothing pushed"
+              exit 1
+            fi
             echo "::notice::main moved while this run saved; nothing pushed, a new run starts from the newest main"
             echo "pushed=no" >> "$GITHUB_OUTPUT"
             gh workflow run table-page.yml --repo "$GITHUB_REPOSITORY" --ref main \

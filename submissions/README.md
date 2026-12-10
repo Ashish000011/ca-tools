@@ -402,6 +402,21 @@ text and was stored gzip-compressed by the maintainer. Array text
 compresses well, so git stores the whole repository, those files
 included, in far less than its size as text.
 
+Main takes no new file larger than 1 MiB, and no array is refused for
+that. A pull request that brings such a file gets the yellow status
+`array size` (pending, not a failure), which holds the merge. Once every
+other check of the pull request is green, the maintainer runs the
+workflow Zenodo deposit (`tools/zenodo_deposit.py`). It puts each of
+those arrays, in canonical form, into one Zenodo record, downloads it
+back and compares the hash. It then builds the branch `deposit/pr-N`,
+which is the same pull request with those arrays named in
+`external.csv` instead of `claims.csv`. The claims, their credit and
+your other files do not change. The maintainer opens the pull request
+from that branch, which names you, and closes yours with a link to it.
+You do nothing for any of this. After the merge the table checks the
+arrays from the record, as for any deposit, and `table/EXTERNAL.csv`
+lists them. A Zenodo record is permanent and has its own DOI.
+
 GitHub's web page accepts uploads only up to 25 MiB per file, so an
 array file larger than that has to be added with git from your own
 machine.
@@ -677,9 +692,9 @@ sha256 of the rebuilt array, with the stamp
 and notes that name the certificate and its ingredients. The certificate
 and its ingredient files are stored in `../table/constructions/<slug>/`
 and listed in `../table/constructions/CONSTRUCTIONS.csv`. The rebuilt
-array is stored in `../table/arrays/` when it is at most 50 MiB as text,
-as for `claims.csv`. A larger array is kept only as its certificate, which
-rebuilds it. If a claim fails, nothing of the submission is added and the
+array is stored in `../table/arrays/` when its file there (gzip-compressed
+above 1 MiB of text) is at most 1 MiB. A larger array is kept only as its
+certificate, which rebuilds it. If a claim fails, nothing of the submission is added and the
 report is kept as `NOT_APPLIED.md`.
 
 You can run the same check on your own machine with
@@ -872,7 +887,7 @@ constant rows, the largest number of rows that symbol permutations
 within columns make constant, computed by `tools/constant_rows_fast.c`
 (the count of `cafast::maxconstant_c`); the report states it.
 The canonical file is named `CA_N_t_k_v.txt`; an array larger than
-1 MiB as text stays in your folder ("Size limits"). If that name is already taken
+1 MiB as text is kept in a Zenodo record ("Size limits"). If that name is already taken
 by a different array, the first eight hex digits of the hash are
 appended, as in `CA_9_2_4_3_9133df95.txt`.
 

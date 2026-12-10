@@ -1,0 +1,85 @@
+# The Zenodo command: a pull request's array files above 1 MiB go to a Zenodo record, and its claims name them there
+# (tools/zenodo_deposit.py). The maintainer runs it (Run workflow, the pull request's number) when the status
+# "array size" of the pull request is pending; the submitter does nothing. Mode plan only lists what would go.
+# It runs from main and reads the pull request as data: nothing of the pull request is run.
+# Needs the repository secret ZENODO_TOKEN (a Zenodo token with deposit:write and deposit:actions) and, for a test
+# repository, the variable ZENODO_URL (https://sandbox.zenodo.org).
+name: Zenodo deposit
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "number of the pull request"
+        required: true
+      mode:
+        description: "plan lists the files; deposit makes the record and the branch deposit/pr-N"
+        type: choice
+        options: [plan, deposit]
+        default: plan
+      record:
+        description: "only to finish a run that stopped after publishing: the record it published"
+        required: false
+        default: ""
+permissions:
+  contents: write         # the branch deposit/pr-N
+  pull-requests: write    # the comment on the pull request
+  checks: read            # every check of the pull request is green before anything is published
+concurrency:
+  group: zenodo-deposit-${{ inputs.pr }}
+  cancel-in-progress: false
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ inputs.pr }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      - name: The pull request, if every check of it is green
+        id: pr
+        run: |
+          case "$PR" in ''|*[!0-9]*) echo "::error::pr must be a number"; exit 1;; esac
+          head=$(python3 tools/zenodo_deposit.py gate --repo "$GITHUB_REPOSITORY" --pr "$PR")
+          git fetch -q origin "refs/pull/$PR/head"
+          [ "$(git rev-parse FETCH_HEAD)" = "$head" ] || { echo "::error::the pull request moved; run again"; exit 1; }
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          echo "author=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json author -q .author.login)" >> "$GITHUB_OUTPUT"
+      - name: Which files go (changes nothing)
+        run: python3 tools/zenodo_deposit.py plan --head "${{ steps.pr.outputs.head }}" --main origin/main --out "$RUNNER_TEMP/deposit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deposit-pr-${{ inputs.pr }}
+          path: ${{ runner.temp }}/deposit
+          retention-days: 30
+      - name: The record (published, then every array downloaded again and its hash compared)
+        if: inputs.mode == 'deposit'
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_URL: ${{ vars.ZENODO_URL }}
+          RECORD: ${{ inputs.record }}
+        run: |
+          if git ls-remote --exit-code origin "refs/heads/deposit/pr-$PR" >/dev/null; then
+            echo "::error::the branch deposit/pr-$PR exists already; this pull request has its record"; exit 1
+          fi
+          case "$RECORD" in ''|*[!0-9]*) [ -z "$RECORD" ] || { echo "::error::record must be a number"; exit 1; };; esac
+          python3 tools/zenodo_deposit.py upload --out "$RUNNER_TEMP/deposit" --pr "$PR" --repo "$GITHUB_REPOSITORY" \
+            --base "${ZENODO_URL:-https://zenodo.org}" ${RECORD:+--record "$RECORD"} || {
+            if [ -f "$RUNNER_TEMP/deposit/record.json" ]; then
+              rec=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["record"])' "$RUNNER_TEMP/deposit/record.json")
+              echo "::error::record $rec is published but did not check; look at it, then run again with record $rec"
+            fi
+            exit 1; }
+      - name: The branch deposit/pr-N and the comment
+        if: inputs.mode == 'deposit'
+        run: |
+          git config user.name "ca-table-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          c=$(python3 tools/zenodo_deposit.py branch --out "$RUNNER_TEMP/deposit" --pr "$PR" --repo "$GITHUB_REPOSITORY" \
+                --branch "deposit/pr-$PR" --author "${{ steps.pr.outputs.author }}")
+          git push -q origin "$c:refs/heads/deposit/pr-$PR"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/deposit/comment.md"

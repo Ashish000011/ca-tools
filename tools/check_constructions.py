@@ -18,7 +18,7 @@ Identity and storage: a row is identified by the array_sha256 of the rebuilt arr
 row. The certificate is always stored, in table/constructions/<slug>/ with its ingredient files,
 and listed in table/constructions/CONSTRUCTIONS.csv; it is the recipe that rebuilds the array. The
 rebuilt array is also stored in table/arrays (the rules of submitted arrays: gzip above 1 MiB of
-text) when its text is at most 50 MiB; above that only the certificate is kept, and the row's
+text) when that file is at most 1 MiB (since 2026-12-08, tools/array_lock.py); above that only the certificate is kept, and the row's
 notes say so. family_sha256 stays empty.
 
 Usage:
@@ -31,6 +31,7 @@ left, never all of it.
 Exit status: 0 every claim passed, 1 otherwise, 2 usage error, 3 out of time. Standard library only.
 """
 import argparse
+import gzip
 import csv
 import datetime
 import hashlib
@@ -60,7 +61,15 @@ MAX_ENTRIES = 10 ** 9            # N * k rebuilt here in Python (about a minute 
 MAX_ENTRIES_FAST = 2 * 10 ** 9
 MAX_CERT_BYTES = 1024 * 1024     # one certificate file
 CROSS_CHECK_SECONDS = 120        # ca_verify also checks the rebuilt array when predicted below this
-STORE_MAX_BYTES = cs.MAX_FILE_BYTES   # a rebuilt array up to this size as text is stored in table/arrays
+STORE_MAX_BYTES = cs.MAX_FILE_BYTES   # a rebuilt array up to this size as text is stored in table/arrays,
+STORE_FILE_BYTES = 1024 * 1024        # if its file there (compressed above cs.GZIP_ABOVE) is at most this
+
+
+def stored_bytes(path):
+    """the size of the array's file in table/arrays (cs.write_array)"""
+    data = open(path, "rb").read()
+    return len(gzip.compress(data, 9, mtime=0)) if len(data) > cs.GZIP_ABOVE else len(data)
+
 
 
 class ConError(Exception):
@@ -261,13 +270,14 @@ def check_claim(cl, ctx, tmp):
         cl["comparison"] = ("exceeds_table" if prev is None or N < prev else "equals_best" if N == prev else "above_table")
         cl["lines"].append("table: %s; %s" % (cl["comparison"], cs.previous_text(cl)))
         # storage
-        cl["stored"] = out_path is not None and os.path.getsize(out_path) <= STORE_MAX_BYTES
+        cl["stored"] = (out_path is not None and os.path.getsize(out_path) <= STORE_MAX_BYTES
+                        and stored_bytes(out_path) <= STORE_FILE_BYTES)
         cl["array_path"] = out_path if cl["stored"] else None
         if cl["stored"]:
             cl["lines"].append("on entry the array is stored in table/arrays (%d bytes as text%s)"
                                % (os.path.getsize(out_path), ", gzip" if os.path.getsize(out_path) > cs.GZIP_ABOVE else ""))
         else:
-            cl["lines"].append("the array has %d entries, above 50 MiB as text: only the certificate is stored, and it "
+            cl["lines"].append("the array has %d entries, above 1 MiB as a stored file: only the certificate is stored, and it "
                                "rebuilds the array" % (N * k))
         # cross-check: ca_verify on the rebuilt array when it is quick
         pred = cs.predict_verify_seconds(N, t, v, k, ctx["threads"])
@@ -378,7 +388,7 @@ def notes_of(cl, ctx, stored_name):
     if stored_name:
         parts.append("array stored as table/arrays/%s" % stored_name)
     else:
-        parts.append("array of %d entries not stored (above 50 MiB as text), rebuilt from the certificate"
+        parts.append("array of %d entries not stored (above 1 MiB as a stored file), rebuilt from the certificate"
                      % (cl["N"] * cl["k"]))
     if cl.get("cross_check"):
         parts.append("also verified by ca_verify")

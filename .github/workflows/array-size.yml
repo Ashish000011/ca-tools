@@ -1,0 +1,24 @@
+# The commit status "array size" of every pull request (tools/array_lock.py). The ruleset of main requires it.
+# Runs from main (workflow_run), so a pull request cannot change it, and reads nothing but names and sizes.
+name: Array size
+on:
+  workflow_run:
+    workflows: ["Consistency"]
+    types: [requested, completed]
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  status:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: tools
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python3 tools/array_lock.py --repo "$GITHUB_REPOSITORY" --sha "$SHA"
