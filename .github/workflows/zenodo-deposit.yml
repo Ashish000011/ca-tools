@@ -44,7 +44,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          sparse-checkout: tools
+          # the tool imports external_array, which reads table/ca_table.py; the arrays are not needed
+          sparse-checkout: |
+            tools
+            table/ca_table.py
+          sparse-checkout-cone-mode: false
       - name: Token and API on a draft that is deleted (nothing published)
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
