@@ -73,6 +73,7 @@ def commit_files(repo, files, msg):
 class Zenodo:
     def __init__(self):
         self.files, self.meta, self.published, self.calls, self.spoil = {}, None, False, [], False
+        self.deleted, self.spoil_draft = False, False
         z = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -110,8 +111,18 @@ class Zenodo:
                     return self.reply(200, {})
                 self.reply(404)
 
+            def do_DELETE(self):
+                z.calls.append(("DELETE", self.path, self.headers.get("Authorization")))
+                if self.path == "/api/deposit/depositions/77" and not z.published:
+                    z.deleted = True
+                    return self.reply(204, raw=b"")
+                self.reply(404)
+
             def do_GET(self):
                 name = self.path.rsplit("/", 1)[1]
+                if self.path.startswith("/bucket/77/") and name in z.files and not z.deleted:
+                    data = z.files[name]
+                    return self.reply(200, raw=data[:-1] + b"x" if z.spoil_draft else data)
                 if not (z.published and self.path.startswith("/records/77/files/") and name in z.files):
                     return self.reply(404)
                 data = z.files[name]
@@ -278,6 +289,23 @@ try:
     names2 = sh("git", "ls-tree", "-r", "--name-only", c2, cwd=repo).split("\n")
     check("submissions/lima-1/claims.csv" not in names2 and "submissions/lima-1/external.csv" in names2,
           "a submission left with no file claims has external.csv only")
+
+    # ---- selftest: the real API path on a draft, nothing published, the draft deleted
+    zt = Zenodo()
+    os.environ["ZENODO_TOKEN"] = "tok"
+    rc = zd.main(["selftest", "--base", zt.url])
+    check(rc == 0 and zt.deleted and not zt.published and zd.SELFTEST_NAME in zt.files
+          and len(zt.files[zd.SELFTEST_NAME]) == 3 * 2 ** 19, "selftest uploads 1.5 MiB to a draft, reads it back, deletes it")
+    check(all(c[2] == "Bearer tok" for c in zt.calls) and not any("publish" in c[1] for c in zt.calls),
+          "selftest sends the token on every call and never publishes")
+    zt2 = Zenodo()
+    zt2.spoil_draft = True
+    rc = zd.main(["selftest", "--base", zt2.url])
+    check(rc == 1 and zt2.deleted, "a draft that gives back other bytes fails, and the draft is still deleted")
+    del os.environ["ZENODO_TOKEN"]
+    check(zd.main(["selftest", "--base", zt.url]) == 1, "selftest without a token fails")
+    check(zd.selftest_bytes() == zd.selftest_bytes() and len(zd.selftest_bytes()) == 3 * 2 ** 19,
+          "the test file is the same every time")
 
     # ---- gate
     runs = [{"name": "Submission check", "status": "completed", "conclusion": "success"},

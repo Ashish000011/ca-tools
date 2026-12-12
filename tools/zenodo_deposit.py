@@ -3,8 +3,8 @@
 
 No array is refused for its size, and the submitter does nothing extra. The ruleset of main requires the status
 "array size" (tools/array_lock.py), which stays pending while a pull request brings a file above 1 MiB. The
-maintainer then runs .github/workflows/zenodo-deposit.yml with the number of the pull request, which runs the
-steps below. The array itself is moved, never changed: its canonical form (the form whose SHA-256 the table keeps)
+workflow .github/workflows/zenodo-deposit.yml then starts by itself when a check of the pull request finishes, and
+goes ahead only once every check is green and the pull request has files above 1 MiB. It runs the steps below. The array itself is moved, never changed: its canonical form (the form whose SHA-256 the table keeps)
 goes into the record, and tools/external_array.py checks it from there after the merge, as for any deposit.
 
   gate   --repo OWNER/NAME --pr N
@@ -24,6 +24,11 @@ goes into the record, and tools/external_array.py checks it from there after the
         claims.csv to external.csv (location https://zenodo.org/records/ID/files/CA_x.zip::CA_x.txt). Its parent is
         the merge base of the head and main, so no commit holding the large files reaches this repository.
         Prints the commit and writes DIR/comment.md for the pull request.
+
+  selftest [--base URL]
+        Checks the token and the Zenodo API without publishing anything: creates a draft, uploads a 1.5 MiB test
+        file, downloads it again from the draft and compares the hash, then deletes the draft. A draft that is never
+        published leaves no public record.
 
 Standard library and git (gate uses gh).
 """
@@ -297,6 +302,61 @@ def cmd_upload(a):
     print("every array checked from %s/records/%s" % (base, record))
 
 
+def http_raw(method, url, token, tries=4):
+    """the bytes of a GET or the status of a DELETE, with the same retries as http()"""
+    for i in range(tries):
+        req = urllib.request.Request(url, method=method, headers={"Authorization": "Bearer " + token})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == tries - 1:
+                raise DepositError("%s %s: HTTP %d %s" % (method, url, e.code, e.read()[:300].decode("utf-8", "replace")))
+        except urllib.error.URLError as e:
+            if i == tries - 1:
+                raise DepositError("%s %s: %s" % (method, url, e.reason))
+        time.sleep(5 * (i + 1))
+
+
+SELFTEST_NAME = "ca-tools-selftest.txt"
+
+
+def selftest_bytes(size=3 * 2 ** 19):
+    """1.5 MiB of rows of a binary array, the same every time"""
+    x, out = 12345, bytearray()
+    while len(out) < size:
+        x = (1103515245 * x + 12345) % 2 ** 31
+        out += (" ".join(str((x >> b) & 1) for b in range(16)) + "\n").encode()
+    return bytes(out[:size])
+
+
+def cmd_selftest(a):
+    import hashlib
+    base = (a.base or DEFAULT_BASE).rstrip("/")
+    token = os.environ.get("ZENODO_TOKEN", "")
+    if not token:
+        raise DepositError("no ZENODO_TOKEN (the repository secret)")
+    data = selftest_bytes()
+    want = hashlib.sha256(data).hexdigest()
+    dep = http("POST", base + "/api/deposit/depositions", token, b"{}")
+    dep_url = "%s/api/deposit/depositions/%s" % (base, dep["id"])
+    problem = None
+    try:
+        http("PUT", "%s/%s" % (dep["links"]["bucket"], SELFTEST_NAME), token, data, "application/octet-stream")
+        got = http_raw("GET", "%s/%s" % (dep["links"]["bucket"], SELFTEST_NAME), token)
+        if hashlib.sha256(got).hexdigest() != want:
+            problem = "the draft gave back %d bytes that differ from the %d uploaded" % (len(got), len(data))
+    finally:
+        try:
+            http_raw("DELETE", dep_url, token)
+        except DepositError as e:
+            problem = (problem + "; " if problem else "") + "draft %s not deleted: %s" % (dep["id"], e)
+    if problem:
+        raise DepositError(problem)
+    print("Zenodo at %s: token works, a 1.5 MiB file went up and came back identical, draft %s deleted"
+          % (base, dep["id"]))
+
+
 # ---------------------------------------------------------------- branch
 
 def csv_text(header, rows):
@@ -402,9 +462,11 @@ def main(argv=None):
     b.add_argument("--repo", required=True)
     b.add_argument("--branch", required=True)
     b.add_argument("--author", required=True)
+    t = sub.add_parser("selftest")
+    t.add_argument("--base")
     a = ap.parse_args(argv)
     try:
-        dict(gate=cmd_gate, plan=cmd_plan, upload=cmd_upload, branch=cmd_branch)[a.cmd](a)
+        dict(gate=cmd_gate, plan=cmd_plan, upload=cmd_upload, branch=cmd_branch, selftest=cmd_selftest)[a.cmd](a)
     except DepositError as e:
         print("zenodo_deposit: %s" % e, file=sys.stderr)
         return 1

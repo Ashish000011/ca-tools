@@ -405,8 +405,8 @@ included, in far less than its size as text.
 Main takes no new file larger than 1 MiB, and no array is refused for
 that. A pull request that brings such a file gets the yellow status
 `array size` (pending, not a failure), which holds the merge. Once every
-other check of the pull request is green, the maintainer runs the
-workflow Zenodo deposit (`tools/zenodo_deposit.py`). It puts each of
+other check of the pull request is green, the workflow Zenodo deposit
+(`tools/zenodo_deposit.py`) starts by itself. It puts each of
 those arrays, in canonical form, into one Zenodo record, downloads it
 back and compares the hash. It then builds the branch `deposit/pr-N`,
 which is the same pull request with those arrays named in
