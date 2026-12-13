@@ -78,6 +78,7 @@ ck-ck2002,2002-01-31,paper,"doi:10.1002/jcd.10002, Crossref published-print, mon
 codes-s1993,1993-01-31,paper,"doi:10.1002/jcd.3180010106, Crossref published-print, month only, last day of the month used",
 colbourn-2024-11-ug,2024-11-30,table,"Colbourn's tables, November 2024 status, as preserved in CAs::colbournBigFrame (CAs 0.24), CONVENTIONS section 2; last day of the month",
 connochie-2026-12,2026-12-12T02:33:08Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/247,
+connochie-2026-12-t4v3-ext,2026-12-13T15:25:22Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/258,
 connochie-2026-12-t7-binary,2026-12-13T13:31:11Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/256,
 cphf-cl2018,2018-08-03,paper,"doi:10.26493/2590-9770.1220.3a1, Crossref published-online, exact day",
 cphf-cls2018,2017-05-26,paper,"doi:10.1007/s10623-017-0369-x, Crossref published-online, exact day",
