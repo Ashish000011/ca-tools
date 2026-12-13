@@ -167,9 +167,11 @@ try:
               "2,2,10,20,small.txt,search,,,Ana Lima,\n"
               "2,2,220,2700,big2.txt,search,,,Ben Okafor,second\n")
     sh("git", "checkout", "-q", "-b", "pr", cwd=repo)
+    os.environ["GIT_AUTHOR_NAME"], os.environ["GIT_AUTHOR_EMAIL"] = "Ana Lima", "ana@example.org"   # the submitter
     head = commit_files(repo, {"submissions/lima-1/claims.csv": claims, "submissions/lima-1/big.txt": big,
                                "submissions/lima-1/big2.txt": big2, "submissions/lima-1/small.txt": small,
                                "submissions/lima-1/HOW.md": "how\n"}, "submission")
+    os.environ["GIT_AUTHOR_NAME"], os.environ["GIT_AUTHOR_EMAIL"] = "test", "test@example.org"
     sh("git", "checkout", "-q", "main", cwd=repo)
     main1 = commit_files(repo, {"README.md": "table, later\n"}, "main moves on")
     os.chdir(repo)
@@ -251,6 +253,8 @@ try:
     sys.stdout = old
     c = buf.getvalue().strip()
     check(rc == 0 and sh("git", "rev-parse", c + "^", cwd=repo) == main0, "one commit on the merge base")
+    check(sh("git", "log", "-1", "--format=%an <%ae>|%cn", c, cwd=repo) == "Ana Lima <ana@example.org>|test",
+          "the commit is authored by the submitter, the bot only commits it, so a squash merge names no bot")
     names = sh("git", "ls-tree", "-r", "--name-only", c, cwd=repo).split("\n")
     check("submissions/lima-1/big.txt" not in names and "submissions/lima-1/big2.txt" not in names
           and "submissions/lima-1/small.txt" in names and "submissions/lima-1/HOW.md" in names,

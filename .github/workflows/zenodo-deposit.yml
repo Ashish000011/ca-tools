@@ -156,8 +156,8 @@ jobs:
         env:
           PR: ${{ steps.which.outputs.pr }}
         run: |
-          git config user.name "ca-table-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Christopher P. B. Smolen"
+          git config user.email "chrispbsmolen@gmail.com"
           c=$(python3 tools/zenodo_deposit.py branch --out "$RUNNER_TEMP/deposit" --pr "$PR" --repo "$GITHUB_REPOSITORY" \
                 --branch "deposit/pr-$PR" --author "${{ steps.pr.outputs.author }}")
           git push -q origin "$c:refs/heads/deposit/pr-$PR"

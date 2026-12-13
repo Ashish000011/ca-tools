@@ -569,7 +569,7 @@ jobs:
         run: |
           # append-only since the push before this one, or since the bot's last commit
           base="$BEFORE"
-          { [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; } || base=$(git log -1 --author=ca-table-bot --format=%H)
+          { [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; } || base=$(git log -1 --fixed-strings --grep='table page, counts and R data file' --format=%H)
           ok=1
           python3 tools/consistency.py --check --guarantee-warn --no-proofs --base "$base" > check.log 2>&1 || ok=""
           cat check.log
@@ -590,8 +590,8 @@ jobs:
             echo "Nothing changed."
             exit 0
           fi
-          git config user.name "ca-table-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Christopher P. B. Smolen"
+          git config user.email "chrispbsmolen@gmail.com"
           cat applied_cert.txt applied_up.txt applied_con.txt >> applied.txt 2>/dev/null || true
           if [ -s applied.txt ]; then
             git commit -q -m "Add submissions $(tr '\n' ' ' < applied.txt)to the table (checked again on main); regenerate table page, counts and R data file"

@@ -409,7 +409,11 @@ def build_commit(p, rec, message):
     finally:
         if os.path.exists(index):
             os.remove(index)
-    return git("commit-tree", tree, "-p", p["merge_base"], "-m", message).strip()
+    # The commit is authored by the author of the pull request's last commit (the bot stays the committer), so a
+    # squash merge of the deposit pull request names only the people of the submission, never the bot, as authors.
+    name, email, date = git("log", "-1", "--format=%an%x00%ae%x00%aD", p["head"]).rstrip("\n").split("\x00")
+    env = dict(os.environ, GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=email, GIT_AUTHOR_DATE=date)
+    return git("commit-tree", tree, "-p", p["merge_base"], "-m", message, env=env).strip()
 
 
 def comment(p, rec, pr, branch, author):
