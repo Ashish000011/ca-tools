@@ -4841,11 +4841,11 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 3,15,24,7464,7464,3420,beat_best
 3,15,25,7464,7464,3420,beat_best
 3,15,26,7465,7465,3420,beat_best
-3,15,28,7582,8085,3420,array_above_best
-3,15,30,7584,8085,3420,array_above_best
-3,15,32,7600,8085,3420,array_above_best
-3,15,34,7615,8085,3420,array_above_best
-3,15,36,7657,8085,3420,array_above_best
+3,15,28,7582,7607,3420,array_above_best
+3,15,30,7584,7607,3420,array_above_best
+3,15,32,7600,7607,3420,array_above_best
+3,15,34,7607,7607,3420,beat_best
+3,15,36,7653,7653,3420,beat_best
 3,15,37,8085,8085,3420,beat_best
 3,15,38,8100,8100,3420,beat_best
 3,15,44,8115,8115,3420,beat_best
