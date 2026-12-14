@@ -116,10 +116,21 @@ def gate_problems(runs):
                   if r["status"] != "completed" or r.get("conclusion") not in FINE)
 
 
+LABEL = "deposit"   # put on a pull request by the maintainer; without it nothing is published by itself
+
+
+def label_problem(pr):
+    """why an automatic run may not publish for this pull request (None when the maintainer's label is on it)"""
+    names = {l.get("name") for l in pr.get("labels") or []}
+    return None if LABEL in names else "the maintainer has not put the label %r on the pull request" % LABEL
+
+
 def cmd_gate(a):
     pr = gh_json("repos/%s/pulls/%d" % (a.repo, a.pr))
     if pr["state"] != "open":
         raise DepositError("pull request #%d is %s" % (a.pr, pr["state"]))
+    if a.need_label and label_problem(pr):
+        raise DepositError(label_problem(pr))
     head = pr["head"]["sha"]
     runs = gh_json("repos/%s/commits/%s/check-runs?per_page=100" % (a.repo, head))
     if runs.get("total_count", 0) > len(runs.get("check_runs", [])):
@@ -450,6 +461,7 @@ def main(argv=None):
     g = sub.add_parser("gate")
     g.add_argument("--repo", required=True)
     g.add_argument("--pr", type=int, required=True)
+    g.add_argument("--need-label", action="store_true", help="automatic runs: publish only with the maintainer's label")
     p = sub.add_parser("plan")
     p.add_argument("--head", required=True)
     p.add_argument("--main", default="origin/main")

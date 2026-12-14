@@ -1,0 +1,7 @@
+<!-- deposit-choice -->
+This pull request has array files above 1 MiB. The table keeps arrays that size on Zenodo instead of in git, and there are two ways to put them there.
+
+1. Your own deposit. Put the files in a Zenodo record of your own and list them in `external.csv` instead of `claims.csv`, as "Size limits" in `submissions/README.md` describes. The record stays yours.
+2. The table's deposit. You do nothing. Once the maintainer accepts the submission, the files go into a Zenodo record of the table with you as its creator.
+
+If you don't say otherwise, the table's deposit is used. Nothing is published before the maintainer accepts the submission.

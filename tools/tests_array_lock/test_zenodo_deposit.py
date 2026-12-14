@@ -315,6 +315,9 @@ try:
     runs = [{"name": "Submission check", "status": "completed", "conclusion": "success"},
             {"name": "Array size", "status": "completed", "conclusion": "skipped"}]
     check(zd.gate_problems(runs) == [], "green and skipped checks pass the gate")
+    check(zd.label_problem({"labels": []}) is not None, "without the maintainer's label nothing is published by itself")
+    check(zd.label_problem({"labels": [{"name": "other"}]}) is not None, "another label does not count")
+    check(zd.label_problem({"labels": [{"name": "deposit"}]}) is None, "the label deposit lets it go ahead")
     check(zd.gate_problems(runs + [{"name": "Tests", "status": "in_progress", "conclusion": None}])
           == ["Tests (in_progress)"], "a running check stops it")
     check(zd.gate_problems(runs + [{"name": "Consistency", "status": "completed", "conclusion": "failure"}])
