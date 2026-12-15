@@ -1876,9 +1876,9 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
                  '<main class=wrapw><div class=gmw><table class=gm><thead><tr><th>method</th><th class=n>sizes first shown</th><th class=n>best known sizes</th><th class=n>arrays on file</th></tr></thead><tbody>%s</tbody></table></div></main>') % (
             site.href(2, "methods/"), E(kname), E(kname), E(kdesc), plural(len(ms), "method", "methods"), grows)
         site.page(gp + "index.html", "%s: covering array methods" % kname, "%s %s." % (kdesc, plural(len(ms), "method", "methods")), gbody, "Methods")
-    body = ('<div class=pageh><div class=in><div><h1>Methods</h1><p>Every way the sizes in the table were made. Choose a kind of method to see each one, the papers it rests on and where it gives a best known size.</p></div></div></div>'
+    body = ('<div class=pageh><div class=in><div><h1>Methods</h1><p>Every way the sizes in the table were made. Choose a kind of method to see each one, the papers it rests on and where it gives a best known size.</p><p style="margin-top:8px">To see how the table checks each method, with a worked example you can follow and commands you can run, read <a href="%s">How entries are verified</a>.</p></div></div></div>'
             '<main class=wrapw><nav class=mopts aria-label="Kinds of method">%s</nav>%s<p class=mute style="margin-top:26px;font-size:.88rem">Each entry is placed in a method by its construction text, using the list in <a href="%s">table/lexicon.csv</a>. Corrections are welcome by issue or email.</p></main>') % (
-        "".join(tiles), "".join('<p class=mute style="margin-top:22px;font-size:.88rem">%s: <a href="%s">%s</a>, %s.</p>' % (
+        site.href(1, "learn/verified/"), "".join(tiles), "".join('<p class=mute style="margin-top:22px;font-size:.88rem">%s: <a href="%s">%s</a>, %s.</p>' % (
             "Entries with a name and no description", site.href(1, m["path"]), E(m["title"]), plural(m["rows"], "entry", "entries")) for m in other),
         REPO_URL + "/blob/main/table/lexicon.csv")
     site.page("methods/index.html", "Methods: how the covering arrays in the table are made", "Every construction behind the best known covering array sizes, grouped by kind, with its papers and where it is used.", body, "Methods")
@@ -2019,11 +2019,13 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<div class=statc><div><b>1,024</b><span>tests for every combination of 10 switches</span></div><div><b>6</b><span>tests for every pair, CA(6; 2, 10, 2)</span></div></div></div>'
              '<h2>See it in the table</h2><div class=lv><div><b><a href="%s">t=2 v=2</a></b><span>on and off, every pair</span></div><div><b><a href="%s">t=3 v=2</a></b><span>on and off, every triple</span></div>'
              '<div><b><a href="%s">t=2 v=3</a></b><span>three values, every pair</span></div><div><b><a href="%s">t=3 v=3</a></b><span>three values, every triple</span></div></div>'
+             '<h2>How entries are verified</h2><p style="font-family:%s;font-size:1.05rem;line-height:1.6;max-width:62em">Every verified size in the table was checked here, either by reading every set of t columns or by checking the recipe that builds the array. <a href="%s">How entries are verified</a> walks through each method on a small example you can follow by hand, with the commands to check it yourself and an entry from the table built the same way.</p>'
              '<h2>How to read the table</h2><dl class=gl>%s</dl>'
              '<h2 id=colbourn-labels tabindex=-1>Construction labels from Colbourn\'s tables</h2><p>Rows that come from Colbourn\'s tables carry his short label for how each size was made. This key gives the meaning of each part.</p><dl class=gl>%s</dl>'
              '<p class=fine>The readings of c, +, S, Arc and the N-CT row counts were worked out for this table by Christopher Smolen from the recorded sizes and checked against every power entry; the method and counts are in the <a href="%s/blob/main/r/livingtable/README.md">ca-tools living table notes</a>. '
              'Rows that rest on the S or Arc readings stay CITED at Colbourn\'s size until an array built from them is checked here.</p></div></main>') % (
         SERIF, SERIF, SERIF, btns, site.href(1, "t2/v2/"), site.href(1, "t3/v2/"), site.href(1, "t2/v3/"), site.href(1, "t3/v3/"),
+        SERIF, site.href(1, "learn/verified/"),
         "".join('<div id="%s"><dt>%s</dt><dd>%s</dd></div>' % (re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-"), E(x), E(y)) for x, y in gl),
         colbourn_key_html(), REPO_URL)
     lscript = ("<script>function upd(){var b=[].slice.call(document.querySelectorAll('.bg button'));var g=[[],[],[],[]];b.forEach(function(x){g[+x.dataset.r][+x.dataset.c]=x.textContent});"
