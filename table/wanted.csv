@@ -11016,10 +11016,10 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 6,2,22,309,309,144,beat_best
 6,2,23,346,346,144,beat_best
 6,2,24,357,357,144,beat_best
-6,2,25,371,371,144,beat_best
+6,2,25,366,366,144,beat_best
 6,2,26,381,381,144,beat_best
-6,2,27,400,400,144,beat_best
-6,2,28,405,405,144,beat_best
+6,2,27,388,388,144,beat_best
+6,2,28,403,403,144,beat_best
 6,2,29,420,420,144,beat_best
 6,2,30,436,436,144,beat_best
 6,2,31,436,436,144,beat_best
