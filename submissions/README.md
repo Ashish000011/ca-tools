@@ -403,23 +403,29 @@ compresses well, so git stores the whole repository, those files
 included, in far less than its size as text.
 
 Main takes no new file larger than 1 MiB, and no array is refused for
-that. A pull request that brings such a file gets the yellow status
-`array size` (pending, not a failure), which holds the merge, and one
-comment that gives you two ways forward. You can put the files in a
-Zenodo record of your own and list them in `external.csv` (below), and
-the record stays yours. Or you can do nothing, and the table deposits
-them. Then, once the maintainer accepts the submission by putting the
-label `deposit` on the pull request and every other check is green,
-the workflow Zenodo deposit (`tools/zenodo_deposit.py`) puts
-each of those arrays, in canonical form, into one Zenodo record with
-you as its creator, downloads it back and compares the hash. It then
-builds the branch `deposit/pr-N`, which is the same pull request with
-those arrays named in `external.csv` instead of `claims.csv`. The
-claims, their credit and your other files do not change. The
-maintainer opens the pull request from that branch, which names you,
-and closes yours with a link to it. After the merge the table checks the
-arrays from the record, as for any deposit, and `table/EXTERNAL.csv`
-lists them. A Zenodo record is permanent and has its own DOI.
+that. A larger array is kept on Zenodo instead of in git and is still
+part of the table, listed with its location and hash, credited to its
+builder and checked like every other array. This lets the table keep
+growing without reaching GitHub's size limits for a repository, and
+gives the work a permanent record. A pull request that brings such a
+file gets the yellow status `array size` (pending, not a failure), which
+holds the merge, and one comment that gives you two ways forward. You
+can put the files in a Zenodo record of your own and list them in
+`external.csv` (below), and the record stays yours. Or you can do
+nothing, and the table deposits them. If you have not chosen within 3
+days of that comment, the table's deposit is used. Then, once the
+maintainer accepts the submission by putting the label `deposit` on the
+pull request and every other check is green, the workflow Zenodo deposit
+(`tools/zenodo_deposit.py`) puts each of those arrays, in canonical
+form, into one Zenodo record with you as its creator, downloads it back
+and compares the hash. It then builds the branch `deposit/pr-N`, which
+is the same pull request with those arrays named in `external.csv`
+instead of `claims.csv`. The claims, their credit and your other files
+do not change. The maintainer opens the pull request from that branch,
+which names you, and closes yours with a link to it. After the merge the
+table checks the arrays from the record, as for any deposit, and
+`table/EXTERNAL.csv` lists them. A Zenodo record is permanent and has
+its own DOI.
 
 GitHub's web page accepts uploads only up to 25 MiB per file, so an
 array file larger than that has to be added with git from your own
