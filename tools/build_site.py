@@ -302,13 +302,21 @@ table.lg,.cl,.doc table{display:block;overflow-x:auto;white-space:normal}
 
 .vfi{max-width:88rem;margin:0 auto;padding:6px var(--side) 48px}
 .vintro p{max-width:72rem}
-.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:18px 0 0}
+.routes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin:18px 0 0}
 .routes[hidden]{display:none}
-.routes a,.routes span.rt{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;color:inherit;text-decoration:none}
-.routes a:hover{border-color:#5fa77d}
-.routes b{display:block;font-size:.98rem}.routes i{font-style:normal;color:var(--mute);font-size:.84rem}
-.routes .soon{opacity:.55}
-.routes .n{float:right;font-weight:700;color:var(--ver)}
+.routes a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;color:inherit;text-decoration:none;min-height:150px}
+.routes a:hover{border-color:var(--ver);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.routes .n{font-weight:700;color:var(--ver);font-size:1.5rem;line-height:1.1}
+.routes .u{color:var(--mute);font-size:.8rem;margin-bottom:8px}
+.routes b{display:block;font-size:1.02rem;line-height:1.3}
+.routes i{font-style:normal;color:var(--mute);font-size:.86rem;margin-top:4px}
+.routes .seex{margin-top:auto;padding-top:12px;color:var(--ver);font-weight:600;font-size:.88rem}
+@media (max-width:980px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.routes{grid-template-columns:1fr;grid-auto-rows:auto}.routes a{min-height:0}}
+.callout{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--ver);border-radius:12px;background:#fff;padding:18px 22px;margin:18px 0 6px}
+.callout div{flex:1 1 300px}.callout b{display:block;font-size:1.15rem;margin-bottom:4px}.callout span{color:var(--mute);font-size:.95rem}
+.callout a.btn{display:inline-block;background:var(--fg);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px;white-space:nowrap}
+.callout a.btn:hover{background:var(--ver)}
 .vpanel{margin-top:20px}
 .vpanel[hidden]{display:none}
 .vpanel:target{animation:none}
@@ -1876,8 +1884,8 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
                  '<main class=wrapw><div class=gmw><table class=gm><thead><tr><th>method</th><th class=n>sizes first shown</th><th class=n>best known sizes</th><th class=n>arrays on file</th></tr></thead><tbody>%s</tbody></table></div></main>') % (
             site.href(2, "methods/"), E(kname), E(kname), E(kdesc), plural(len(ms), "method", "methods"), grows)
         site.page(gp + "index.html", "%s: covering array methods" % kname, "%s %s." % (kdesc, plural(len(ms), "method", "methods")), gbody, "Methods")
-    body = ('<div class=pageh><div class=in><div><h1>Methods</h1><p>Every way the sizes in the table were made. Choose a kind of method to see each one, the papers it rests on and where it gives a best known size.</p><p style="margin-top:8px">To see how the table checks each method, with a worked example you can follow and commands you can run, read <a href="%s">How entries are verified</a>.</p></div></div></div>'
-            '<main class=wrapw><nav class=mopts aria-label="Kinds of method">%s</nav>%s<p class=mute style="margin-top:26px;font-size:.88rem">Each entry is placed in a method by its construction text, using the list in <a href="%s">table/lexicon.csv</a>. Corrections are welcome by issue or email.</p></main>') % (
+    body = ('<div class=pageh><div class=in><div><h1>Methods</h1><p>Every way the sizes in the table were made. Choose a kind of method to see each one, the papers it rests on and where it gives a best known size.</p></div></div></div>'
+            '<main class=wrapw><div class=callout><div><b>How entries are verified</b><span>Every way the table checks an entry, each with a worked example you can follow by hand and commands you can run yourself.</span></div><a class=btn href="%s">See the examples &rarr;</a></div><nav class=mopts aria-label="Kinds of method">%s</nav>%s<p class=mute style="margin-top:26px;font-size:.88rem">Each entry is placed in a method by its construction text, using the list in <a href="%s">table/lexicon.csv</a>. Corrections are welcome by issue or email.</p></main>') % (
         site.href(1, "learn/verified/"), "".join(tiles), "".join('<p class=mute style="margin-top:22px;font-size:.88rem">%s: <a href="%s">%s</a>, %s.</p>' % (
             "Entries with a name and no description", site.href(1, m["path"]), E(m["title"]), plural(m["rows"], "entry", "entries")) for m in other),
         REPO_URL + "/blob/main/table/lexicon.csv")
@@ -2019,7 +2027,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<div class=statc><div><b>1,024</b><span>tests for every combination of 10 switches</span></div><div><b>6</b><span>tests for every pair, CA(6; 2, 10, 2)</span></div></div></div>'
              '<h2>See it in the table</h2><div class=lv><div><b><a href="%s">t=2 v=2</a></b><span>on and off, every pair</span></div><div><b><a href="%s">t=3 v=2</a></b><span>on and off, every triple</span></div>'
              '<div><b><a href="%s">t=2 v=3</a></b><span>three values, every pair</span></div><div><b><a href="%s">t=3 v=3</a></b><span>three values, every triple</span></div></div>'
-             '<h2>How entries are verified</h2><p style="font-family:%s;font-size:1.05rem;line-height:1.6;max-width:62em">Every verified size in the table was checked here, either by reading every set of t columns or by checking the recipe that builds the array. <a href="%s">How entries are verified</a> walks through each method on a small example you can follow by hand, with the commands to check it yourself and an entry from the table built the same way.</p>'
+             '<h2>How entries are verified</h2><div class=callout><div><b>A worked example for every way of checking</b><span style="font-family:%s;font-size:1rem">Every verified size in the table was checked here, either by reading every set of t columns or by checking the recipe that builds the array. Each way has a small example you can follow by hand and the commands to check it yourself.</span></div><a class=btn href="%s">See the examples &rarr;</a></div>'
              '<h2>How to read the table</h2><dl class=gl>%s</dl>'
              '<h2 id=colbourn-labels tabindex=-1>Construction labels from Colbourn\'s tables</h2><p>Rows that come from Colbourn\'s tables carry his short label for how each size was made. This key gives the meaning of each part.</p><dl class=gl>%s</dl>'
              '<p class=fine>The readings of c, +, S, Arc and the N-CT row counts were worked out for this table by Christopher Smolen from the recorded sizes and checked against every power entry; the method and counts are in the <a href="%s/blob/main/r/livingtable/README.md">ca-tools living table notes</a>. '
@@ -2037,12 +2045,14 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
 
     # How entries are verified (worked examples; one section per verification route)
     h0v = lambda p: site.href(2, p)
-    vroutes = [("cphf", "Covering perfect hash families", 280, True), ("cyclo", "Cyclotomy, by symmetry", 140, True),
+    vroutes = [("plain", "Every column set checked", 3315, True), ("cphf", "Covering perfect hash families", 280, True), ("cyclo", "Cyclotomy, by symmetry", 140, True),
                ("product", "Products of two arrays", 91, True), ("powercz", "Power construction (Colbourn and Zhou)", 50, True),
                ("fuse", "Fused and Bush orthogonal arrays", 35, True), ("sms", "Shokri, Moura and Stevens", 19, True),
                ("small", "Zero sum, Roux doubling, weight classes", 8, True),
                ("derived", "Derived sizes", 1208, True), ("bounds", "Lower bounds", 876, True)]
-    rcards = "".join(('<a href="#%s" data-r="%s"><span class=n>%s</span><b>%s</b><i>see the example</i></a>' % (k, k, format(c, ","), E(n))) if live else
+    vunit = {"plain": "verified entries", "derived": "derived sizes", "bounds": "ranges of k with a proven bound"}
+    vsub = {"plain": "Read in full, large deposited arrays included."}
+    rcards = "".join(('<a href="#%s" data-r="%s"%s><span class=n>%s</span><span class=u>%s</span><b>%s</b>%s<span class=seex>See the example &rarr;</span></a>' % (k, k, "", format(c, ","), vunit.get(k, "verified entries"), E(n), ("<i>%s</i>" % vsub[k]) if k in vsub else "")) if live else
                      ('<span class="rt soon"><b>%s</b><i>%sexample coming</i></span>' % (E(n), ("%s entries, " % format(c, ",")) if c else ""))
                      for k, n, c, live in vroutes)
     vbody = ('<div class="pageh vintro"><div class=in><div><p class=crumb><a href="%s">Learn</a></p><h1>How entries are verified</h1>'
@@ -2050,7 +2060,28 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              'Some arrays are too large for that, or are built by a construction the table can check more directly. Pick a way below to see it on a small example you can follow by hand, '
              'checked by the same programs the table runs.</p></div></div></div>'
              '<main id=main class=vfi>'
-             '<nav class=routes id=routes aria-label="How entries are verified"><span class=rt><span class=n>3,315</span><b>Every column set checked</b><i>the plain way, including large arrays kept in public deposits</i></span>%s</nav>'
+             '<nav class=routes id=routes aria-label="How entries are verified">%s</nav>'
+             '<section class=vpanel id=plain data-panel=plain hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Every column set checked</h2><span class=cnt>3,315 verified entries</span></div>'
+             '<div class=vgrid><div>'
+             '<p>Most verified sizes are checked this way. The checker reads the array, and for every set of t columns it looks for every one of the v<sup>t</sup> combinations of symbols. Nothing is taken on trust. The file is the evidence, and anyone can run the same check on it. Two checkers do it, written separately: ca_verify.c, in C and built for speed, and ca_verify.py, 92 lines of plain Python that can be read in one sitting.</p>'
+             '<div class=thm><b>The definition.</b> A covering array CA(N; t, k, v) is an array of N rows and k columns over v symbols in which every set of t columns shows every t-tuple of symbols in at least one row. There is nothing more to prove. The check is the definition, carried out for every set of columns.</div>'
+             '<h3>Large arrays</h3>'
+             '<p>The work grows with N times the number of sets of t columns. Arrays above 1 MiB are kept in public Zenodo deposits, each listed with its hash and credited to its builder. Their pages give the download, the hash to compare and the C commands, with a time estimate and how to split the work across several computers. An array too large to check in full on the table\'s own runners is listed as screened, checked on random windows of columns, and it does not count as best known until the full check passes.</p></div>'
+             '<div class=try><h3>Example: CA(6; 2, 10, 2)</h3>'
+             '<p>Six rows, ten columns, strength 2: 45 pairs of columns, each of which has to show 00, 01, 10 and 11. This is the smallest possible array for ten columns. Tap any cell to flip it and see which pairs of columns lose a combination.</p>'
+             '<div class=zchips id=pc></div><div class=prow><div style="flex:1.3 1 0"><div class=xg id=pg></div></div><div style="flex:1 1 0"><div class=pnote id=pn aria-live=polite style="margin-top:0"></div></div></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3></div>'
+             '<p>In a copy of the repository, from its top folder. The first command builds the C checker. The last one breaks a copy of the array by flipping its first entry.</p>'
+             '<pre class="code out" id=runplain>cc -O3 -pthread -o ca_verify ca_verify.c\n./ca_verify table/arrays/CA_366_6_25_2.txt 6 2\npython3 ca_verify.py table/arrays/CA_366_6_25_2.txt 6 2\n\nawk \'NR==1{$1=1-$1}1\' table/arrays/CA_366_6_25_2.txt &gt; bad.txt\n./ca_verify bad.txt 6 2</pre></div>'
+             '<div><h3>What they print</h3>'
+             '<div class=out>read 366 rows x 25 columns over v=2 (t=6, 4 threads)\nchecked 177100 column sets in 0.04 s (avx2, binary planes)\n<span class=c>VERIFIED: CA(N=366; t=6, k=25, v=2) - all 177100 column sets fully cover all 64 tuples</span>\n<span class=c>VERIFIED: CA(N=366; t=6, k=25, v=2)</span>\n\n...\n<span class=x>  missing: columns (0,3,4,8,13,24) tuple (1,0,0,1,1,0)</span>\n...\n<span class=x>NOT A COVERING ARRAY: 8 of 177100 column sets have gaps (8 missing tuples total)</span></div>'
+             '<p class=fine>The Python checker takes about a minute here. The C time depends on your computer.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p>Michael Kuwahara\'s <a href="%s">CA(366; 6, 25, 2)</a>, five rows below the previous best, was checked this way when it was submitted and again on main. Every one of the 177,100 sets of 6 columns shows all 64 tuples.</p>'
+             '<div class=facts><div><b>3,315</b><span>verified entries checked this way</span></div><div><b>629</b><span>array files, 23 GB, kept in public deposits</span></div><div><b>2</b><span>checkers written separately, in C and in Python</span></div></div>'
+             '<p class=fine>Every array page gives the commands for its own array. The checkers: <a href="%s/blob/main/ca_verify.c">ca_verify.c</a> and <a href="%s/blob/main/ca_verify.py">ca_verify.py</a>.</p></div></div>'
+             '</section>'
              '<section class=vpanel id=cphf data-panel=cphf hidden>'
              '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Covering perfect hash families</h2><span class=cnt>280 verified entries</span></div>'
              '<div class=vgrid><div>'
@@ -2294,7 +2325,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<div class=facts><div><b>876</b><span>ranges of k, each with its bound and theorem</span></div><div><b>175</b><span>sizes in the table proven exact</span></div><div><b>14</b><span>published rules</span></div></div>'
              '<p class=fine>The rules with their theorems and papers: <a href="%s/blob/main/tools/lower_bounds.py">tools/lower_bounds.py</a>. Every range with its reference: <a href="%s/blob/main/table/lower_bounds.csv">table/lower_bounds.csv</a>.</p></div></div>'
              '</section>'
-             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL, h0v(ref_path("oa-bush1952")), h0v(ref_path("fuse-ckrs2010")), h0v(cons_path["smolen-2026-11-bush-fuse-1/CA_707271_4_30_24.cert.json"]), REPO_URL, h0v(ref_path("mobius-sms2025")), h0v(ref_path("lfsr-sm2025")), h0v(cons_path["smolen-2026-11-sms-certificates/CA_1171873_4_313_25.cert.json"]), h0v(cons_path["smolen-2026-11-sms-certificates/CA_1890050_4_626_25.cert.json"]), h0v(cons_path["smolen-2026-11-sm-xplication/CA_74425_3_16275_25.cert.json"]), REPO_URL, h0v(ref_path("oa-hss1999")), h0v(ref_path("cube-je1989")), h0v(ref_path("direct-tiga2015")), h0v(ref_path("recur-mc2005")), h0v(cons_path["bai-xundi-2026-12-cert2/CA_142190_5_2908_5.cert.json"]), h0v(cons_path["smolen-2026-11-zerosum-t6/CA_11390625_6_7_15.cert.json"]), h0v(cons_path["smolen-2026-11-t10-k29-weight-classes/CA_142506_10_29_2.cert.json"]), REPO_URL, h0v(ref_path("fuse-ckrs2010")), h0v(row_path(3, 4, 15180)), REPO_URL, h0v(ref_path("lb-lkklf2011")), h0v(ref_path("binary-ks1973")), h0v(row_path(2, 2, 10)), REPO_URL, REPO_URL)
+             '</main>') % (h0v("learn/"), rcards, h0v(next(array_path[m["sha256"]] for m in arrays if (m["N"], m["t"], m["k"], m["v"]) == ("366", "6", "25", "2"))), REPO_URL, REPO_URL, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL, h0v(ref_path("oa-bush1952")), h0v(ref_path("fuse-ckrs2010")), h0v(cons_path["smolen-2026-11-bush-fuse-1/CA_707271_4_30_24.cert.json"]), REPO_URL, h0v(ref_path("mobius-sms2025")), h0v(ref_path("lfsr-sm2025")), h0v(cons_path["smolen-2026-11-sms-certificates/CA_1171873_4_313_25.cert.json"]), h0v(cons_path["smolen-2026-11-sms-certificates/CA_1890050_4_626_25.cert.json"]), h0v(cons_path["smolen-2026-11-sm-xplication/CA_74425_3_16275_25.cert.json"]), REPO_URL, h0v(ref_path("oa-hss1999")), h0v(ref_path("cube-je1989")), h0v(ref_path("direct-tiga2015")), h0v(ref_path("recur-mc2005")), h0v(cons_path["bai-xundi-2026-12-cert2/CA_142190_5_2908_5.cert.json"]), h0v(cons_path["smolen-2026-11-zerosum-t6/CA_11390625_6_7_15.cert.json"]), h0v(cons_path["smolen-2026-11-t10-k29-weight-classes/CA_142506_10_29_2.cert.json"]), REPO_URL, h0v(ref_path("fuse-ckrs2010")), h0v(row_path(3, 4, 15180)), REPO_URL, h0v(ref_path("lb-lkklf2011")), h0v(ref_path("binary-ks1973")), h0v(row_path(2, 2, 10)), REPO_URL, REPO_URL)
     vscript = r"""<script>window.vfit=function(el,cols,lab,mx){if(!el)return;var box=el.parentNode,w=box.clientWidth;if(!w)return;var lw=0;if(lab){var t=el.querySelector('.lab,.hd');lw=lab?Math.max(40,(el.querySelector('.lab')||{offsetWidth:56}).offsetWidth||56):0}var gap=parseFloat(getComputedStyle(el).columnGap)||2,c=Math.floor((w-lw-gap*cols)/cols);c=Math.max(12,Math.min(mx||52,c));el.style.gridTemplateColumns=(lab?'auto ':'')+'repeat('+cols+','+c+'px)';el.style.setProperty('--c',Math.round(Math.min(c,44)*.92)+'px')};
 (function(){var cols=[];for(var a=0;a<3;a++)for(var b=0;b<3;b++)cols.push([a,b]);var Q=[[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],[[1,0,0],[0,1,0],[0,0,1]]],both=true,sel=[];
 function H(){var r=[cols.map(function(c){return c[0]%3})];if(both)r.push(cols.map(function(c){return (c[0]+c[1])%3}));return r}
@@ -2477,6 +2508,18 @@ function draw(){var el=document.getElementById('smx');el.innerHTML=[['1','Theore
 el.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.x;draw()})});
 ['1','2','3'].forEach(function(x){document.getElementById('sm'+x).hidden=x!=mode});if(mode!='1')draw2(mode);else window.dispatchEvent(new Event('resize'))}
 draw();window.addEventListener('resize',function(){if(mode!='1')draw2(mode)})})();
+(function(){var N=6,cols=[];(function go(st,a){if(a.length==3){var c=[0];for(var r=0;r<5;r++)c.push(a.indexOf(r)>=0?1:0);cols.push(c);return}for(var i=st;i<5;i++){a.push(i);go(i+1,a);a.pop()}})(0,[]);
+var A=[];for(var r=0;r<N;r++)A.push(cols.map(function(c){return c[r]}));var A0=A.map(function(r){return r.slice()}),last=null;
+function draw(){var el=document.getElementById('pc');el.innerHTML='<button type=button id=preset>Put the array back</button>';document.getElementById('preset').addEventListener('click',function(){A=A0.map(function(r){return r.slice()});last=null;draw()});
+var bad={},miss=[];for(var a=0;a<10;a++)for(var b=a+1;b<10;b++){var s={};A.forEach(function(r){s[r[a]+''+r[b]]=1});var m=['00','01','10','11'].filter(function(x){return !s[x]});if(m.length){bad[a]=1;bad[b]=1;miss.push([a,b,m])}}
+var h='<div class=lab></div>';for(var c=0;c<10;c++)h+='<div class="hd'+(bad[c]?' sel':'')+'">'+c+'</div>';
+A.forEach(function(r,i){h+='<div class=lab>'+i+'</div>';r.forEach(function(x,c){var ch=x!=A0[i][c];h+='<div class="s'+x+(ch?' zero':'')+'" data-r='+i+' data-c='+c+' style="cursor:pointer">'+x+'</div>'})});
+var g=document.getElementById('pg');vfit(g,10,1,44);g.innerHTML=h;
+g.querySelectorAll('[data-r]').forEach(function(x){x.addEventListener('click',function(){var r=+x.dataset.r,c=+x.dataset.c;A[r][c]=1-A[r][c];last=[r,c];draw()})});
+var n=document.getElementById('pn');
+if(!miss.length)n.innerHTML='<span style="color:var(--ver);font-weight:700">All 45 pairs of columns show 00, 01, 10 and 11. A CA(6; 2, 10, 2).</span><br><br>The checker does exactly this: 45 sets of columns, 4 combinations each, read from 6 rows.';
+else n.innerHTML='<span style="color:#b3261e;font-weight:700">Not a covering array. '+miss.length+' of 45 pairs of columns '+(miss.length==1?'is':'are')+' missing a combination.</span><br><br>'+miss.slice(0,8).map(function(m){return 'Columns '+m[0]+' and '+m[1]+': no '+m[2].join(', no ')}).join('<br>')+(miss.length>8?'<br>and '+(miss.length-8)+' more':'')+'<br><br>One flipped symbol is enough to break it, and the checker names every set of columns it breaks.'}
+draw();window.addEventListener('resize',draw)})();
 (function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
 document.getElementById('routes').hidden=any;if(any)setTimeout(function(){window.dispatchEvent(new Event('resize'))},0)}
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})});window.addEventListener('hashchange',show);document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show();document.getElementById('routes').scrollIntoView()})});show()})();
