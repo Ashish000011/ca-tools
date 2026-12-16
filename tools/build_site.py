@@ -611,8 +611,20 @@ def outside_parens(s):
 
 
 def credit_names(c):
+    """The people named in a credit. Words that describe the work and come before a name are dropped
+    ("then the post-optimisation of Nayeri" is Nayeri, "orthogonal array of Bush" is Bush), and a piece with no
+    name in it ("symbols fused") gives none."""
     c = re.sub(r"\b(19|20)\d\d\b", "", outside_parens(pub(c)))
-    return [x.strip() for x in re.split(r",|\band\b|\bwith\b|\bor\b", c) if x.strip() and not re.search(r"\d", x)]
+    out = []
+    for x in re.split(r",|\band\b|\bwith\b|\bor\b", c):
+        x = x.strip()
+        if not x or re.search(r"\d", x):
+            continue
+        x = re.sub(r"^.*\b(?:of|by|in)\s+(?=[A-Z])", "", x)
+        x = re.sub(r"^(?:[a-z][\w-]*\s+)+(?=[A-Z])", "", x)
+        if re.search(r"[A-Z]", x):
+            out.append(x)
+    return out
 
 
 def title_of(rest):
@@ -1681,6 +1693,14 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
         b = re.sub(r"[^a-z0-9]+", "-", fold(p["sur"]).lower()).strip("-")
         p["slug"] = b if slugs[b] == 1 else b + "-" + re.sub(r"[^a-z]", "", fold(p["given"]).lower())[:3]
         p["path"] = "contributors/%s/" % p["slug"]
+    # Addresses these pages had before 2026-12-16, when descriptive words in credits were still read as separate
+    # people ("then the post-optimisation of Nayeri"), which forced the real person onto a longer address.
+    for old_slug, new_slug in (("bose-rc", "bose"), ("bush-ka", "bush"), ("colbourn-cha", "colbourn"), ("dwyer-aar", "dwyer"),
+                               ("nayeri-p", "nayeri"), ("smolen-chr", "smolen")):
+        if any(p["slug"] == new_slug for p in ppl) and not any(p["slug"] == old_slug for p in ppl):
+            to = "../%s/" % new_slug
+            site.write("contributors/%s/index.html" % old_slug, '<!doctype html><meta charset=utf-8><title>Moved</title>'
+                       '<meta http-equiv=refresh content="0; url=%s"><p>This page moved to <a href="%s">%s</a>.</p>' % (to, to, to), sitemap=False)
 
     def plural(n, one, many=None):
         return "%s %s" % (format(n, ","), one if n == 1 else (many or one + "s"))
