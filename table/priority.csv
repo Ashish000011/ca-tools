@@ -33,6 +33,7 @@ baig-ai-2026-11,2026-11-23T17:38:33Z,pull_request,https://github.com/chrispbsmol
 bansal-matching-2026-12,2026-12-12T20:16:47Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/249,
 bates-2026-12-t3-v6-k13,2026-12-12T15:28:17Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/248,
 bates-2026-12-t4-v3-k39,2026-12-13T09:50:10Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/255,
+batzorig-2026-12-t2,2026-12-18T04:28:05Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/294,
 bergeron-rms-2026-10,2026-10-18T16:48:32Z,pushed,commit fc28b3cde159,
 binary-k1973,1973-03-31,paper,"doi:10.1007/BF02018457, Crossref published-print, month only, last day of the month used",
 binary-ks1973,1973-12-31,paper,"doi:10.1016/0012-365X(73)90098-8, Crossref published-print, year only, last day of the year used",
@@ -146,6 +147,9 @@ li-haoqian-2026-12-t2-b3,2026-12-08T11:31:57Z,pull_request,https://github.com/ch
 matsuda-2026-12-ca19-53,2026-12-06T04:46:32Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/178,
 mipog-yz2011,2011-12-31,paper,"doi:10.7763/IJCTE.2011.V3.337, Crossref published-print, year only, last day of the year used",
 mobius-sms2025,2025-10-16,paper,"arXiv:2510.13122v1, submitted 16 Oct 2025, the first version; its abstract already gives CA(3q^4 - 2; 4, (q^2+1)/2, q) and CA(5q^4 - 4q^3 - q^2 + 2q; 4, q^2+1, q), the families of every cited size (arXiv submission history; the earliest version that contains the size, CONVENTIONS section 9)",
+nelson-t2-v17-24-2026-12,2026-12-17T06:20:15Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/283,
+nelson-t2-v18-k30-2026-12,2026-12-17T18:39:46Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/285,
+nelson-t2-v24-k47-2026-12,2026-12-17T08:42:16Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/284,
 nilsson-ai-covering-arrays-2026-12,2026-11-30T16:37:56Z,email,"email to the maintainer with the nine binary arrays, 2026-11-30 16:37 UTC",0220f1f3b18ab819cc413cf9b9c4fcc23e9321c985921a15fab0408027280900;1287dbb2be4a03b36507a92fb9546d9a034676461d19b98ba124b544d5c0892e;29c39b50fa35ebf38455ee959a3cfbdcf50f3d72743654d0b36e7e2cce2b1b50;2b53bac8c5623ca7156fa803b595089955e87f6372483ba9fdf29cd0c8fc2f86;82635c7371797e9f6139468a8337e3e460600ed56929e767227667e4e6b8aae3;c670ae29e7f254701feae989ce8a0e1864b13a437f9f471d5d0d409b788ecc2b;d3d8552d4b4f0f12c19c2a8dd024af76d8c760a82a1154b02b87fc1e00fb7b77;d4145235d18711d897d2f14698caf809d2b872f7644dca8f5674ae2edbe6ef18;e646aada0f327b1e90823e663e95598b675630ce5ae66092921ca09b85d9941e
 nilsson-ai-covering-arrays-2026-12,2026-11-30T17:22:30Z,email,"email to the maintainer with CA(2443;6,14,3), 2026-11-30 17:22 UTC",69733cc7fd4aa0def751bcd09808653a3958a3d08e997e6b71edb2ccea6b107f
 nilsson-ai-covering-arrays-2026-12,2026-12-01T15:55:17Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/143,
