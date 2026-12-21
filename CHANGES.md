@@ -5,6 +5,19 @@ named in `table/CONVENTIONS.md`, section 5): new columns and new values of a clo
 least 30 days before its first use.
 
 
+
+## 2026-12-21: sitemap dates follow each page's last change
+
+- `sitemap.xml` gave every page the same date, so the dates told search engines nothing. Each page is now
+  dated by the build in which its content last changed. The footer line naming the build's commit and date is
+  left out of a page's fingerprint.
+- Each build publishes `assets/page_hashes.json` (a fingerprint and date for each page) and reads the one from
+  the live site, so an unchanged page keeps its date from build to build. If that file cannot be read, every
+  page is dated by the build, as on the first build, and the build log says so.
+- Test: `tools/tests_site/test_sitemap_dates.py`.
+- `docs/llms.txt` still said a larger checked array is recorded. It now gives the rule of 2026-12-20: an array
+  enters only if it beats the best known size, or ties it where no array is held.
+
 ## 2026-12-20: a second exact check of every fully checked array (tools/ca_crosscheck.c)
 
 - `tools/ca_crosscheck.c` checks a covering array exactly by a method of its own: for each column and
