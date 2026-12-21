@@ -3770,11 +3770,11 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 3,2,10000,76,76,37,beat_best
 3,3,7,39,39,37,beat_best
 3,3,8,42,42,37,beat_best
-3,3,14,45,55,45,array_above_best
-3,3,15,51,55,45,array_above_best
-3,3,16,51,55,45,array_above_best
-3,3,17,55,55,45,beat_best
-3,3,18,55,55,45,beat_best
+3,3,14,45,54,45,array_above_best
+3,3,15,51,54,45,array_above_best
+3,3,16,51,54,45,array_above_best
+3,3,17,54,54,45,beat_best
+3,3,18,54,54,45,beat_best
 3,3,20,59,59,45,beat_best
 3,3,21,63,63,45,beat_best
 3,3,22,66,69,45,array_above_best
