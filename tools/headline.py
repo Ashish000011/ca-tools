@@ -14,7 +14,8 @@ from headline() here, so they cannot disagree with each other.
     where       VERIFIED rows by where their array is: stored here, on Zenodo, proved by a
                 stored certificate (no array file needed), at its original public source (the
                 NIST covering array library, S4, or Dwyer's CA_Database, S5), withdrawn (the
-                row keeps its size, hash and check record), or identified by its family
+                row keeps its size, hash and check record), identified by its family, or none
+                of these ("other", shown in table/README.md when there is one)
 
     python3 tools/headline.py [TABLE_DIR]     print the numbers
 
@@ -34,7 +35,8 @@ WHERE = (("stored", "array stored here"),
          ("certificate", "proved by a stored certificate"),
          ("source", "array at its original public source (NIST library, Dwyer's CA_Database)"),
          ("withdrawn", "array withdrawn (size, hash and check record kept)"),
-         ("family", "identified by its family"))
+         ("family", "identified by its family"),
+         ("other", "array not on file anywhere the table points to"))
 
 
 def _rows(path):
@@ -59,8 +61,9 @@ def where(r, stored, zenodo, withdrawn):
         return "withdrawn"
     if r.get("source_id") in ("S4", "S5"):
         return "source"
-    raise ValueError("VERIFIED row t=%s v=%s k=%s N=%s (%s): its array is not stored, on Zenodo, "
-                     "withdrawn or proved by a certificate" % (r["t"], r["v"], r["k"], r["N"], r.get("source_id")))
+    # none of the above: counted and shown (the line of table/README.md names it), never an error, since a
+    # headline number must not stop a build or a check (the live table has none; tests plant such rows)
+    return "other"
 
 
 def headline(table_dir):

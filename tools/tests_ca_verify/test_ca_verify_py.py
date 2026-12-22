@@ -4,8 +4,8 @@
 Usage: test_ca_verify_py.py CA_VERIFY_C [cases] [seed]
 
 1. Every bad input exits 2 with a message, never 1 ("gaps found") or 0: an empty file, a bad entry,
-   ragged rows, a missing file, a non-number t or v, t < 1, v < 2, fewer columns than t, and a
-   symbol out of range. ca_verify.c gives 2 on the same inputs, and the test checks that too.
+   ragged rows, a missing file, a non-number t or v, t < 1, v < 2, fewer columns than t, a
+   symbol out of range, a column of letters, a letter after a number ("1y") and "2abc" for t. ca_verify.c gives 2 on the same inputs, and the test checks that too.
 2. A covering array exits 0, an array one tuple short exits 1, and an array of don't-cares only
    exits 1 (it covers nothing).
 3. Random small arrays (t = 1..4, some with don't-cares): ca_verify.py and ca_verify.c give the same
@@ -66,7 +66,13 @@ def main():
                ("t < 1", ok2, "0", "2"),
                ("v < 2", ok2, "2", "1"),
                ("fewer columns than t", ok2, "5", "2"),
-               ("symbol out of range", f("big.txt", "0 7\n1 0\n"), "2", "2")]
+               ("symbol out of range", f("big.txt", "0 7\n1 0\n"), "2", "2"),
+               # ca_verify.c skipped a character it did not know until 2026-12-22: a column of letters
+               # vanished and "1y" was read as 1, so these files passed
+               ("a column of letters", f("q.txt", "0 0 q\n0 1 q\n1 0 q\n1 1 q\n"), "2", "2"),
+               ("a letter after a number", f("y.txt", "0 0\n0 1\n1 0\n1 1y\n"), "2", "2"),
+               ("a word that starts like NA", f("nan.txt", "0 0\n0 1\n1 0\nNAN 1\n"), "2", "2"),
+               ("t with letters after it", ok2, "2abc", "2")]
         for name, path, t, v in bad:
             rc, out = run([sys.executable, PY, path, t, v])
             check("ca_verify.py exits 2 on " + name, rc == 2 and out.strip() != "", "rc=%d %s" % (rc, out.strip()[-120:]))

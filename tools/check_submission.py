@@ -1433,11 +1433,12 @@ def check_claim(cl, ctx, deadline):
                                  (" (suggested from the construction text: %s)" % ";".join(sug))
                                  if sug else ""))
             if errs:
-                # not a failure: people write the method in words; the maintainer picks the ids
-                # and puts them in claims.csv before the merge (--apply refuses until then)
+                # the array is still checked and its result reported, but the submission does not pass until
+                # builds_on is ids (since 2026-12-22: before then it was a note, so such a pull request could be
+                # merged green and its rows were then held on main; --apply still refuses it)
                 cl["builds_on_pending"] = True
                 sug = builds_on.suggest(raw["construction"], ctx["references"])
-                cl["notes_out"].append("builds_on: %s; the maintainer fills in the ids before the merge%s"
+                cl["notes_out"].append("builds_on: %s; write it as ids before the merge%s"
                                        % ("; ".join(errs), (" (suggested from the construction text: %s)"
                                                             % ";".join(sug)) if sug else ""))
             cl["builds_on"] = norm
@@ -2371,9 +2372,11 @@ def main(argv=None):
     pending = [c["line"] for c in claims if c.get("builds_on_pending")]
     summary["builds_on_pending"] = pending
     if pending:
-        report += ("\n**builds_on waits for the maintainer** (claims.csv line%s %s): it is written in words, "
-                   "not as ids from `table/references.csv`. The maintainer puts the ids in claims.csv; "
-                   "until then the rows are not added to the table.\n"
+        report += ("\n**Not ready to merge: builds_on is written in words** (claims.csv line%s %s). It must name "
+                   "what the array builds on as ids from `table/references.csv` (separated by `;`), or say `new` "
+                   "followed by a link to a description of your own method, which the maintainer then confirms. "
+                   "The suggestions in the details above come from the construction text. This check fails until "
+                   "builds_on is fixed, and the arrays' own results above stand.\n"
                    % ("" if len(pending) == 1 else "s", ", ".join(map(str, pending))))
     deferred = [c["line"] for c in claims if c.get("status") == "deferred"]
     summary["deferred"] = deferred
@@ -2433,7 +2436,8 @@ def main(argv=None):
         return 5 if any(c.get("unkept_failure") for c in claims) else 0
     if a.apply and all_pass and cert_ok and waiting:
         return 4
-    return 0 if all_pass and cert_ok and not (a.apply and pending) else 1
+    # builds_on in words fails the check before the merge as well as on main (2026-12-22)
+    return 0 if all_pass and cert_ok and not pending else 1
 
 
 if __name__ == "__main__":

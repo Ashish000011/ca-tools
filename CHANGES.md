@@ -7,6 +7,23 @@ least 30 days before its first use.
 
 
 
+
+## 2026-12-22: builds_on in words fails the pull request check
+
+- A `builds_on` written in words, not as ids from `table/references.csv` or `new` with a link, now fails
+  the check on the pull request, so it cannot be merged until it is fixed. Since 2026-12-05 it had been a
+  note, and the maintainer was to add the ids before the merge. Raso's #324 and Christie and Stefanitsis's
+  #320 to #322 were merged without them, and the run on main held their rows. The arrays' own results are
+  still reported in full.
+- `ca_verify.c` stops with exit 2 on an entry it does not know, as `ca_verify.py` does. It used to skip it: a
+  column of letters vanished, and "1y" was read as 1, so such a file could pass. Its parameters are read
+  whole too ("2abc" is an error). The test of the two checkers gives both such files.
+- Fixes to the changes of 2026-12-21 and 2026-12-22: `consistency.py` reads README.md only where it exists,
+  and `headline.py` counts a VERIFIED row whose array is nowhere the table points to instead of stopping
+  (the slow suites of the upgrades and the construction route run on a copy without README.md and plant such
+  a row). The CPHF certificate test builds `ca_crosscheck` beside `ca_verify`, which the submission check
+  needs since 2026-12-21. All three had turned the slow tests on main red.
+
 ## 2026-12-22: one source for the headline numbers, verifier tests in CI, security fixes
 
 From a review of the public repository at c0eed13.

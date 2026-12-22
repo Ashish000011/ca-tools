@@ -1781,8 +1781,10 @@ def main():
     c = counts(rows, man)
     text = open(README, encoding="utf-8").read()
     blk, i, j = current_block(text)
-    mtext = open(MAIN_README, encoding="utf-8").read()
-    mblk, mi, mj = current_main_block(mtext)
+    # README.md is read only where it is (the tests run this on a copy of table/ alone); --write and the full
+    # --check report a missing one, --check --pr does not compare it
+    mtext = open(MAIN_README, encoding="utf-8").read() if os.path.exists(MAIN_README) else None
+    mblk, mi, mj = current_main_block(mtext) if mtext is not None else (None, -1, -1)
     if "--write" in args:
         if blk is None:
             sys.exit("%s has no generated block (%s ... %s)" % (README, BEGIN, END))

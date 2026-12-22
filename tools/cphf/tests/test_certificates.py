@@ -466,6 +466,9 @@ def run_all(tmp):
     cav = os.path.join(tmp, "ca_verify")
     if not os.path.exists(cav):
         subprocess.run(["cc", "-O2", "-pthread", "-o", cav, os.path.join(REPO, "ca_verify.c")], check=True)
+        # check_submission.py runs the second check, ca_crosscheck, from beside ca_verify (since 2026-12-21)
+        subprocess.run(["cc", "-O2", "-pthread", "-o", os.path.join(tmp, "ca_crosscheck"),
+                        os.path.join(REPO, "tools", "ca_crosscheck.c")], check=True)
     out = os.path.join(root, "light")
     code, text = quiet(cs.main, [sub, "--table-dir", tdir, "--ca-verify", cav, "--out", out, "--threads", "2"])
     rep = open(os.path.join(out, "report.md")).read()

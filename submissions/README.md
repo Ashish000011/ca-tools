@@ -135,12 +135,15 @@ needs in order to know how the array can be used as an ingredient
 entered. `builds_on` names the published work the array rests on. List
 the id of every method used, from `../table/references.csv`, separated
 by semicolons (for example `cphf-smc2006;fuse-ckrs2010`). If you don't
-know the ids, or a method you used is not there, describe the method in
-words in `builds_on`. The check notes it and suggests ids from your
-`construction` text, and the maintainer puts the ids in before the
-merge. (Words here are fine since 2026-12-05; before, they failed the
-claim.) An empty field still fails, and so does `new` without a link
-after it. If the construction is your own, write `new` followed
+know the ids, the check suggests them from your `construction` text.
+A `builds_on` written in words makes the check fail, so the pull
+request cannot be merged until it is fixed. Put in the suggested ids,
+or ask in the pull request if a method you used is not in the list.
+(From 2026-12-05 to 2026-12-21 words passed the check and the
+maintainer was to add the ids before the merge. Some such pull requests
+were merged without them and their rows were held on main, so since
+2026-12-22 words fail the check again.) An empty field fails too, and
+so does `new` without a link after it. If the construction is your own, write `new` followed
 by a link to where it is described, such as a paper, preprint or code
 repository. The link starts with `https://`, `http://`, `doi:` or
 `arXiv:` (`new https://arxiv.org/abs/...`, `new doi:...`). A new method

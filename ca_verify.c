@@ -65,6 +65,7 @@
  * architectures (e.g. Apple Silicon, NEON) the compiler's native vector
  * width is used. No -march flag is needed.
  */
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -678,13 +679,25 @@ static int cmp_example(const void *pa, const void *pb) {
 /* main                                                                 */
 /* ------------------------------------------------------------------ */
 
+#define BAD_TOKEN (-1000)
+
+/* a whole decimal integer in an int, nothing before or after it (atoi read "2abc" as 2) */
+static int whole_int(const char *s, int *out) {
+    char *end;
+    errno = 0;
+    long x = strtol(s, &end, 10);
+    if (end == s || *end || errno || x < -2147483647L || x > 2147483647L) return 0;
+    *out = (int)x;
+    return 1;
+}
+
 int main(int argc, char **argv) {
     if (argc < 4) {
         fprintf(stderr, "usage: %s FILE t v [threads] [SHARD/NSHARDS[/p]] [--fail-fast]\n", argv[0]);
         return 2;
     }
     const char *path = argv[1];
-    T = atoi(argv[2]); V = atoi(argv[3]);
+    if (!whole_int(argv[2], &T) || !whole_int(argv[3], &V)) { fprintf(stderr, "bad parameters\n"); return 2; }
     int saw_threads = 0;
     for (int i = 4; i < argc; i++) {
         if (!strcmp(argv[i], "--fail-fast")) { fail_fast = 1; continue; }
@@ -699,7 +712,10 @@ int main(int argc, char **argv) {
             pair_mode = got == 3;
             continue;
         }
-        if (!saw_threads) { NT = atoi(argv[i]); saw_threads = 1; continue; }
+        if (!saw_threads) {
+            if (!whole_int(argv[i], &NT)) { fprintf(stderr, "bad thread count %s\n", argv[i]); return 2; }
+            saw_threads = 1; continue;
+        }
         fprintf(stderr, "unexpected argument %s\n", argv[i]);
         return 2;
     }
@@ -733,8 +749,10 @@ int main(int argc, char **argv) {
     int minv = 127, maxv = -2;
     char *line = NULL; size_t lcap = 0; ssize_t llen;
     int wild = 0;
+    long lineno = 0;
     while ((llen = getline(&line, &lcap, f)) != -1) {
         char *p = line;
+        lineno++;
         cur_cols = 0;
         int any = 0;
         while (*p) {
@@ -746,7 +764,18 @@ int main(int argc, char **argv) {
             else if ((p[0] == 'N' || p[0] == 'n') && (p[1] == 'A' || p[1] == 'a')) { val = WILDCARD; p += 2; }
             else if (isdigit((unsigned char)*p) || (*p == '-' && isdigit((unsigned char)p[1]))) {
                 val = strtol(p, &p, 10);
-            } else { p++; continue; }
+            } else val = BAD_TOKEN;
+            /* an entry must end at a separator: "q", "1y" or "NAN" is an error, never skipped or cut short
+               (before 2026-12-22 an unknown character was skipped, so a column of letters vanished) */
+            if (val == BAD_TOKEN || (*p && *p != ' ' && *p != '\t' && *p != ',' && *p != '\r' && *p != '\n')) {
+                char *e = p;
+                while (*e && *e != ' ' && *e != '\t' && *e != ',' && *e != '\r' && *e != '\n') e++;
+                char *b = p;
+                while (b > line && b[-1] != ' ' && b[-1] != '\t' && b[-1] != ',') b--;
+                fprintf(stderr, "bad entry \"%.*s\" on line %ld (expected a symbol or a don't-care)\n",
+                        (int)(e - b > 40 ? 40 : e - b), b, lineno);
+                return 2;
+            }
             if (val > 127 || val < -128) {
                 fprintf(stderr, "symbol %ld out of range for v=%d\n", val, V);
                 return 2;

@@ -178,14 +178,9 @@ jobs:
             [ -f "pr/submissions/$slug/constructions.csv" ] && has=1
             [ -f "pr/submissions/$slug/upgrade.csv" ] && up=1
           done
-          pend=""
-          for slug in $SLUGS; do
-            grep -q "builds_on waits for the maintainer" "out/$slug/report.md" 2>/dev/null && pend=1
-          done
-          if [ -n "$has" ] && [ -n "$pend" ]; then
-            { echo
-              echo "Every claim passed. Nothing else is needed from you: the maintainer puts the builds_on ids in claims.csv before merging, and after the merge the table workflow checks the submission again and adds its rows, with the credit given in the submission."; } >> comment.md
-          elif [ -n "$has" ]; then
+          # a builds_on written in words fails the check (check_submission.py, since 2026-12-22), so this step
+          # does not run for it
+          if [ -n "$has" ]; then
             { echo
               echo "Every claim passed. When this pull request is merged, the table workflow on main checks the submission again against the table at that moment and adds its rows, with the credit given in the submission. Nothing else is needed from you."; } >> comment.md
           fi
