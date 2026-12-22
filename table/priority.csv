@@ -98,6 +98,7 @@ cphf-ti2024,2024-06-20,paper,"doi:10.3390/math12121908, Mathematics (Crossref pu
 cube-je1989,1989-06-30,paper,"doi:10.1016/0095-8956(89)90054-3, Crossref published-print, month only, last day of the month used",
 cyclic-ck2009,2009-05-20,paper,"doi:10.1007/978-3-642-01877-0_3, Springer softcover published 20 May 2009, ISBN 978-3-642-01813-8 (eBook 7 June 2009), as given on the book page https://link.springer.com/book/10.1007/978-3-642-01877-0; Crossref has no day or month for it; exact day",
 cyclotomy-c2010,2009-10-11,paper,"doi:10.1007/s10623-009-9333-8, Crossref published-online, exact day",
+daszko-2026-12,2026-12-22T11:56:36Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/347,
 density-bc2009,2008-06-03,paper,"doi:10.1002/stvr.393, Crossref published-online, exact day",
 direct-tiga2015,2015-12-30,paper,"doi:10.1007/978-3-319-27060-9_13, LNCS (Crossref published-online 2015-12-30)",
 dospayev-t3-singer-cphf-2026-12,2026-12-10T18:16:11Z,pull_request,https://github.com/chrispbsmolen/ca-tools/pull/243,
