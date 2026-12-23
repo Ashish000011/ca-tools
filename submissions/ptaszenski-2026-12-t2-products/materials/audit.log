@@ -1,0 +1,21 @@
+CA_97_2_168_6 VERIFIED 97 168 6 pairs 14028 interactions 505008 gain 1 fingerprint 946636160
+CA_119_2_112_7 VERIFIED 119 112 7 pairs 6216 interactions 304584 gain 1 fingerprint 1996937336
+CA_161_2_896_7 VERIFIED 161 896 7 pairs 400960 interactions 19647040 gain 1 fingerprint 889512930
+CA_204_2_1168_8 VERIFIED 204 1168 8 pairs 681528 interactions 43617792 gain 2 fingerprint 1491810806
+CA_200_2_1152_8 VERIFIED 200 1152 8 pairs 662976 interactions 42430464 gain 6 fingerprint 1136115501
+CA_220_2_2336_8 VERIFIED 220 2336 8 pairs 2727280 interactions 174545920 gain 2 fingerprint 1171314507
+CA_216_2_729_9 VERIFIED 216 729 9 pairs 265356 interactions 21493836 gain 7 fingerprint 1195641305
+CA_213_2_324_9 VERIFIED 213 324 9 pairs 52326 interactions 4238406 gain 7 fingerprint 1304651574
+CA_216_2_2304_8 VERIFIED 216 2304 8 pairs 2653056 interactions 169795584 gain 6 fingerprint 1512690841
+CA_227_2_2706_8 VERIFIED 227 2706 8 pairs 3659865 interactions 234231360 gain 2 fingerprint 2041541312
+CA_229_2_2739_8 VERIFIED 229 2739 8 pairs 3749691 interactions 239980224 gain 2 fingerprint 2103362270
+CA_231_2_2848_8 VERIFIED 231 2848 8 pairs 4054128 interactions 259464192 gain 1 fingerprint 1007892825
+CA_267_2_2457_9 VERIFIED 267 2457 9 pairs 3017196 interactions 244392876 gain 1 fingerprint 1951704760
+CA_260_2_2440_9 VERIFIED 260 2440 9 pairs 2975580 interactions 241021980 gain 8 fingerprint 1819188464
+CA_252_2_2187_9 VERIFIED 252 2187 9 pairs 2390391 interactions 193621671 gain 7 fingerprint 825719813
+CA_272_2_2800_9 VERIFIED 272 2800 9 pairs 3918600 interactions 317406600 gain 3 fingerprint 1335946023
+CA_276_2_2916_9 VERIFIED 276 2916 9 pairs 4250070 interactions 344255670 gain 7 fingerprint 755527954
+CA_279_2_6561_9 VERIFIED 279 6561 9 pairs 21520080 interactions 1743126480 gain 7 fingerprint 1477377994
+CA_291_2_7290_9 VERIFIED 291 7290 9 pairs 26568405 interactions 2152040805 gain 4 fingerprint 1667653920
+CA_294_2_7371_9 VERIFIED 294 7371 9 pairs 27162135 interactions 2200132935 gain 1 fingerprint 318416614
+PASS 20 exact full coverage and independent product reconstruction; negative control rejected
