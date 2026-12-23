@@ -809,8 +809,9 @@ TIES_HELD = ("not an improvement: N = %d ties an array the table already holds (
 
 
 def tie_problem(rows, t, v, k, N):
-    """The reason a tie with the best known size does not enter, or None"""
-    if not REQUIRE_IMPROVEMENT:
+    """The reason a tie with the best known size does not enter, or None. A tie goes to whoever submitted first,
+    so this holds on main too (CA_TOOLS_MERGED); only the tests turn it off"""
+    if not REQUIRE_IMPROVEMENT and not MERGED:       # the tests' switch (in process or by the variable)
         return None
     r = array_held(rows, t, v, k, N)
     if not r:
@@ -822,7 +823,14 @@ def tie_problem(rows, t, v, k, N):
 # only ties and beats of the best known size enter (2026-12-20). The tests of other parts of the checks turn this
 # off to seed their fixture tables with random arrays (in process, or with CA_TOOLS_TEST_ALLOW_ABOVE=1 for a test
 # that runs a checker as a program); no command-line option turns it off, and no workflow sets that variable.
-REQUIRE_IMPROVEMENT = os.environ.get("CA_TOOLS_TEST_ALLOW_ABOVE") != "1"
+#
+# A merged submission was judged against the table when its pull request was checked. When the table workflow
+# checks it again on main (CA_TOOLS_MERGED=1, set only on the steps of table-page.yml that enter merged
+# submissions), an array that has since fallen behind arrays entered in the meantime still enters: the lookups
+# give the smaller size as best, and the row is marked above table best. A wrong array still fails, and so does a
+# tie with an array the table already holds: a tie goes to whoever submitted first (2026-12-23).
+MERGED = os.environ.get("CA_TOOLS_MERGED") == "1"
+REQUIRE_IMPROVEMENT = os.environ.get("CA_TOOLS_TEST_ALLOW_ABOVE") != "1" and not MERGED
 
 NOT_IMPROVEMENT = ("not an improvement: N = %d is above the best known size %d (%s). The table takes an array "
                    "only when it ties or beats the best known size, and that includes the sizes the table's "
