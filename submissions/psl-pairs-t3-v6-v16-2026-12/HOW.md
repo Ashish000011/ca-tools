@@ -15,8 +15,9 @@ be shown by 4 point triples in 2 rows, and swapping the two points of a pair fli
 A combination a,b,c of different symbols has 8 point triples in 4 rows, and the product of the 4 signs is -1, so one or
 three rows show it. a,a,a is shown by the constant rows.
 
-What it builds on: the size formula v + (2v-1)v(v-1) at k = 2v, the single starter row with every symbol twice, and the
-constant rows are from the two papers above (their starters use a group that is 2-transitive on the symbols, for v = 3, 4, 5).
+What it builds on: the size formula v + (2v-1)v(v-1) at k = 2v, starter rows with every symbol twice, and the constant
+rows are from the two papers above. Their starter has 2v - 1 rows, one for each factor of a one-factorization, and
+their group acts on the symbols (v = 3, 4, 5). Here there is a single starter row, and the group acts on the columns.
 Here the group PSL(2,q) acts on the columns and the symbols are not permuted by it. The first one we found
 (336 rows) was found with an AI-written search program that tries many symmetry groups; the general form and the proof came
 from studying it, also with AI tools. We compared the sizes with the live table on 2026-12-22 (commit a0f2f55) and, for 336 rows,
