@@ -9,4 +9,5 @@ Program: the three files in programs/ of this folder; ca_orbit3.c does step 1, m
    simulated annealing on single cells at fixed temperature 0.20 (30% of moves aim at an uncovered triple, 70% change a
    random cell). This is repeated: 245 -> 244 -> 243.
 The search is randomised, so a rerun gives an array of similar size, not the identical file.
-AI tools used: yes. The programs were written with AI assistants (Claude, Gemini).
+The programs were written with AI assistants (Claude, Gemini).
+AI tools used: yes
