@@ -1,0 +1,2 @@
+t,v,k,N,file,source_detail,construction,builds_on,credit,notes
+3,5,13,243,CA_243_3_13_5.txt,"Stochastic search, the array file is its own record; steps and settings in HOW.md","Row deletion with simulated-annealing repair from a CA(245; 3, 13, 5) developed from 12 starter rows under AGL(1,5) plus the 5 constant rows",ck-cck1999;group-ms2005;sa-cgmc2003;postop-nck2013,"Ashish Bharti","AI-assisted search (Claude, Gemini)"
