@@ -139,7 +139,8 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 2,5,13,38,39,30,array_above_best
 2,5,14,39,39,30,beat_best
 2,5,15,39,39,30,beat_best
-2,5,21,40,45,30,array_above_best
+2,5,21,40,44,30,array_above_best
+2,5,22,44,44,30,beat_best
 2,5,26,45,45,30,beat_best
 2,5,35,45,45,30,beat_best
 2,5,36,46,46,30,beat_best
